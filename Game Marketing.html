@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rise with me · game marketing (light theme)</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === professional reset & typography (light theme) === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1a1f2b;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === brand colors - light theme === */
+    :root {
+      --primary: #5e4ae3;
+      --primary-dark: #4a38c7;
+      --primary-light: #f0edfe;
+      --accent: #ff8a5c;
+      --accent-light: #fff0e8;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f4f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -5px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 25px -8px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --shadow-lg: 0 30px 35px -12px rgba(94,74,227,0.12);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* === header (light) === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      margin-bottom: 2.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: linear-gradient(145deg, var(--primary) 0%, var(--accent) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 550;
+      color: var(--gray-700);
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a.active {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* === page header (light) === */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+    }
+
+    .page-header h1 i {
+      color: var(--primary);
+      margin-right: 12px;
+    }
+
+    .page-header p {
+      font-size: 1.3rem;
+      color: var(--gray-500);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.4rem 1.5rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(94,74,227,0.15);
+    }
+
+    /* === hero section (light) === */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+      background: var(--white);
+      border-radius: 48px;
+      padding: 3rem;
+      margin-bottom: 4rem;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero-content h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--gray-900);
+    }
+
+    .hero-content .highlight {
+      color: var(--primary);
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--gray-500);
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      background: linear-gradient(145deg, var(--primary-light), var(--accent-light));
+      border-radius: 32px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 250px;
+      border: 2px solid var(--primary-light);
+    }
+
+    .hero-image i {
+      font-size: 6rem;
+      color: var(--primary);
+    }
+
+    /* === section title (light) === */
+    .section-title {
+      text-align: center;
+      margin: 3rem 0 2rem;
+    }
+
+    .section-title h3 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .section-title p {
+      color: var(--gray-500);
+      font-size: 1.2rem;
+    }
+
+    /* === services grid with animated game GIFs (light) === */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 2rem 0 4rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .gif-demo {
+      width: 100%;
+      height: 160px;
+      background: var(--gray-100);
+      border-radius: 16px;
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+      border: 2px solid var(--primary-light);
+    }
+
+    .gif-demo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-icon {
+      background: var(--primary-light);
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .service-icon i {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .service-card h4 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--gray-900);
+    }
+
+    .service-card p {
+      color: var(--gray-500);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-stats {
+      display: flex;
+      gap: 1rem;
+      border-top: 1px dashed var(--gray-200);
+      padding-top: 1rem;
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+
+    .service-stats i {
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    /* === trailer types section (light) === */
+    .trailer-section {
+      background: var(--white);
+      border-radius: 48px;
+      padding: 3rem;
+      margin: 4rem 0;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trailer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .trailer-card {
+      background: var(--gray-50);
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid var(--gray-200);
+    }
+
+    .gif-small {
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .gif-small img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .trailer-card h5 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+      color: var(--gray-900);
+    }
+
+    .trailer-card p {
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+
+    /* === influencer section (light) === */
+    .influencer-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: linear-gradient(145deg, var(--primary-light), var(--accent-light));
+      border-radius: 48px;
+      padding: 3rem;
+      margin: 4rem 0;
+      border: 1px solid var(--gray-200);
+    }
+
+    .influencer-content h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      color: var(--gray-900);
+    }
+
+    .influencer-list {
+      list-style: none;
+    }
+
+    .influencer-list li {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: var(--gray-700);
+    }
+
+    .influencer-list i {
+      color: var(--primary);
+    }
+
+    .influencer-gif {
+      background: var(--white);
+      border-radius: 32px;
+      overflow: hidden;
+      min-height: 250px;
+      border: 2px solid var(--primary-light);
+    }
+
+    .influencer-gif img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* === cta banner (light-compatible gradient) === */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #7b69e6 100%);
+      color: white;
+      border-radius: 48px;
+      padding: 3rem 2.5rem;
+      margin: 4rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .cta-banner h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .cta-banner h2 i {
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+      padding: 1rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-3px);
+    }
+
+    /* === footer (light) === */
+    .footer {
+      margin-top: 5rem;
+      padding: 2.5rem 0 3rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col p {
+      color: var(--gray-500);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icons i {
+      font-size: 1.5rem;
+      color: var(--gray-500);
+      transition: color 0.2s;
+    }
+
+    .social-icons i:hover {
+      color: var(--primary);
+    }
+
+    .footer-col h4 {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      color: var(--gray-900);
+    }
+
+    .footer-col a {
+      display: block;
+      text-decoration: none;
+      color: var(--gray-500);
+      margin-bottom: 0.7rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 3rem;
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gray-200), transparent);
+      margin: 2rem 0 1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .trailer-grid { grid-template-columns: repeat(2, 1fr); }
+      .influencer-section { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .trailer-grid { grid-template-columns: 1fr; }
+      .page-header h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Rise with me</span>
+      </div>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+		<a href="catalog.html">Catalog</a>
+        <a href="Marketing.html">Marketing</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <!-- page header -->
+    <div class="page-header">
+      <span class="header-badge"><i class="fas fa-gamepad"></i> game marketing · animated GIFs</span>
+      <h1><i class="fas fa-joystick"></i> level up with game marketing</h1>
+      <p>fun, moving GIFs show you the energy — clean light theme, just like our other pages.</p>
+    </div>
+
+    <!-- hero -->
+    <div class="hero">
+      <div class="hero-content">
+        <h2>Turn players into <span class="highlight">superfans</span></h2>
+        <p>We create trailers, influencer campaigns, and communities that make your game stand out.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">3.2B</span>
+            <span class="stat-label">gamers worldwide</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">+47%</span>
+            <span class="stat-label">sales with trailers</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">10x</span>
+            <span class="stat-label">influencer ROI</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-gamepad"></i>
+      </div>
+    </div>
+
+
+			<div class="hero-content">
+        <h2>Turn players into <span class="highlight">superfans</span></h2>
+        <p>Game marketing is different. It's about creating anticipation, building communities, and delivering experiences that players want to share.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">3.2B</span>
+            <span class="stat-label">gamers worldwide</span>
+          </div>
+
+    <div class="services-grid">
+      <!-- 1. trailer production -->
+      <div class="service-card">
+        <div class="gif-demo">
+          <img src="C:/Users/gaurav jha/OneDrive/Desktop/SMM/assets/Gif1.webp" alt="mario running animation">
+        </div>
+        <div class="service-icon"><i class="fas fa-video"></i></div>
+        <h4>trailer production</h4>
+        <p>Announcement, gameplay & launch trailers that hook players.</p>
+        <div class="service-stats"><span><i class="fas fa-eye"></i> +47% wishlists</span></div>
+      </div>
+
+      <!-- 2. influencer campaigns -->
+      <div class="service-card">
+        <div class="gif-demo">
+          <img src="C:/Users/gaurav jha/OneDrive/Desktop/SMM/assets/Gif2.gif" alt="pikachu surprised gaming">
+        </div>
+        <div class="service-icon"><i class="fas fa-users"></i></div>
+        <h4>influencer campaigns</h4>
+        <p>Streamers & YouTubers playing your game to millions.</p>
+        <div class="service-stats"><span><i class="fas fa-chart-line"></i> 10x ROI</span></div>
+      </div>
+
+      <!-- 3. community management -->
+      <div class="service-card">
+        <div class="gif-demo">
+          <img src="C:/Users/gaurav jha/OneDrive/Desktop/SMM/assets/social_1.gif" alt="excited community gif">
+        </div>
+        <div class="service-icon"><i class="fas fa-comments"></i></div>
+        <h4>community management</h4>
+        <p>Discord, Reddit & social — we keep players engaged.</p>
+        <div class="service-stats"><span><i class="fas fa-heart"></i> 3.2x retention</span></div>
+      </div>
+
+      <!-- 4. store optimization -->
+      <div class="service-card">
+        <div class="gif-demo">
+          <img src="C:/Users/gaurav jha/OneDrive/Desktop/SMM/assets/Gif4.gif" alt="pikachu store reaction">
+        </div>
+        <div class="service-icon"><i class="fab fa-steam"></i></div>
+        <h4>store page optimization</h4>
+        <p>Steam, Epic, App Store — higher conversion rates.</p>
+        <div class="service-stats"><span><i class="fas fa-chart-line"></i> +34% conversions</span></div>
+      </div>
+
+      <!-- 5. paid ads -->
+      <div class="service-card">
+        <div class="gif-demo">
+          <img src="C:/Users/gaurav jha/OneDrive/Desktop/SMM/assets/social_2.gif" alt="mario ad">
+        </div>
+        <div class="service-icon"><i class="fas fa-ad"></i></div>
+        <h4>paid user acquisition</h4>
+        <p>YouTube, TikTok & Reddit ads targeted at gamers.</p>
+        <div class="service-stats"><span><i class="fas fa-chart-line"></i> CPI 40% lower</span></div>
+      </div>
+
+      <!-- 6. press & PR -->
+      <div class="service-card">
+        <div class="gif-demo">
+          <img src="C:/Users/gaurav jha/OneDrive/Desktop/SMM/assets/Gif3.gif" alt="pikachu press">
+        </div>
+        <div class="service-icon"><i class="fas fa-newspaper"></i></div>
+        <h4>press & PR</h4>
+        <p>Reviews & features in top gaming outlets.</p>
+        <div class="service-stats"><span><i class="fas fa-star"></i> 50+ outlets</span></div>
+      </div>
+    </div>
+
+</html>

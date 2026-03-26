@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rise with me · 6 marketing cards</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f8fe;
+      color: #1e2b37;
+    }
+
+    :root {
+      --primary: #5e4ae3;
+      --primary-light: #7c6bee;
+      --accent: #ff8a5c;
+      --light-bg: #f0f3f8;
+      --dark: #1e2b37;
+      --gray-text: #4a5a67;
+      --white: #ffffff;
+      --card-shadow: 0 20px 30px -10px rgba(0, 20, 40, 0.08), 0 8px 20px rgba(0,0,0,0.02);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* header */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0 1.5rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: linear-gradient(145deg, var(--primary) 10%, var(--accent) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 550;
+      color: var(--dark);
+      margin-left: 2rem;
+    }
+
+    .page-title {
+      margin-bottom: 2.5rem;
+    }
+
+    .page-title h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title h2 i {
+      color: var(--primary);
+    }
+
+    .page-title p {
+      color: var(--gray-text);
+      font-size: 1.15rem;
+      max-width: 700px;
+    }
+
+    /* 6-card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .info-card {
+      background: var(--white);
+      border-radius: 32px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid rgba(94, 74, 227, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 35px -12px rgba(94,74,227,0.15);
+    }
+
+    .card-header {
+      padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .card-header i {
+      font-size: 2.2rem;
+      color: var(--primary);
+      background: #edeaff;
+      padding: 0.7rem;
+      border-radius: 20px;
+      width: 3.5rem;
+      text-align: center;
+    }
+
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      padding: 0 1.5rem 1rem 1.5rem;
+      color: var(--gray-text);
+      line-height: 1.5;
+      flex: 1;
+      min-height: 80px;
+    }
+
+    /* visual placeholder – each card gets a distinct mini visual */
+    .card-visual {
+      background: #f1f5fe;
+      margin: 0 1.5rem 1.2rem 1.5rem;
+      border-radius: 24px;
+      padding: 1.2rem 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      border: 1px solid #e4eaf2;
+    }
+
+    /* specific visual styles */
+    .visual-chart i {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin: 0 4px;
+    }
+
+    .visual-social i {
+      font-size: 2rem;
+      margin: 0 5px;
+      color: #3b5998;
+    }
+    .visual-social i.fa-instagram { color: #c32aa3; }
+    .visual-social i.fa-linkedin { color: #0a66c2; }
+
+    .visual-affiliate i {
+      font-size: 2rem;
+      color: #28a745;
+    }
+
+    .visual-video i {
+      font-size: 2.5rem;
+      color: #ff0000;
+    }
+
+    .visual-location i {
+      font-size: 2.2rem;
+      color: var(--primary);
+    }
+
+    .visual-app i {
+      font-size: 2.2rem;
+      color: #7c4dff;
+    }
+
+    .badge {
+      background: #eceaff;
+      border-radius: 60px;
+      padding: 0.2rem 1rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.9rem;
+      display: inline-block;
+      margin: 0 1.5rem 1.2rem 1.5rem;
+      align-self: flex-start;
+    }
+
+    /* extra stats row */
+    .stats-row {
+      background: white;
+      border-radius: 32px;
+      padding: 1.5rem 2rem;
+      margin: 2rem 0 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stats-highlight {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .footer {
+      margin-top: 4rem;
+      padding: 2rem 0 2rem;
+      border-top: 1px solid #dbe1e9;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d0dbea, transparent);
+      margin: 1.5rem 0;
+    }
+    
+    .copyright {
+      text-align: center;
+      color: #7a8b9b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Rise with me</span>
+      </div>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+		<a href="catalog.html">Catalog</a>		
+		<a href="Email Type.html">Email Marketing</a>
+        <a href="SMS Marketing.html">SMS Marketing</a>
+        <a href="Social Media Marketing.html">Social Media </a>
+		<a href="video Marketing.html">Video Marketing</a>
+        <a href="Game Marketing.html">Game marketing</a>	
+      </div>
+    </nav>
+
+    <!-- page heading -->
+    <div class="page-title">
+      <h2><i class="fas fa-layer-group"></i> Marketing strategies — at a glance</h2>
+      <p>Short, visual cards packed with insights: Email, Social, Affiliate, Video, Location‑Based & Mobile App Marketing.</p>
+    </div>
+
+    <!-- stats row (inspired by previous median/max) -->
+    <div class="stats-row">
+      <span><i class="far fa-clock" style="margin-right: 6px; color: var(--accent);"></i> monthly benchmark (USD)</span>
+      <div class="stats-highlight">
+        <div class="stat-item">
+          <span class="stat-label">Median ROI</span>
+          <span class="stat-value">USD 1.8k</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Top performer</span>
+          <span class="stat-value">USD 7.2k</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-CARD GRID (exactly as requested) -->
+    <div class="card-grid">
+
+      <!-- 1. EMAIL MARKETING card -->
+      <div class="info-card">
+        <div class="card-header">
+          <i class="fas fa-envelope-open-text"></i>
+          <h3>Email Marketing</h3>
+        </div>
+        <div class="card-desc">
+          Build relationships, nurture leads, and drive sales with targeted campaigns and automation.
+        </div>
+        <div class="card-visual visual-chart">
+          <i class="fas fa-chart-line"></i>
+          <i class="fas fa-envelope"></i>
+          <i class="fas fa-chart-pie"></i>
+        </div>
+        <span class="badge">ROI $42 per $1 · open rate 37%</span>
+      </div>
+
+      <!-- 2. SOCIAL MEDIA MARKETING card -->
+      <div class="info-card">
+        <div class="card-header">
+          <i class="fas fa-hashtag"></i>
+          <h3>Social Media Marketing</h3>
+        </div>
+        <div class="card-desc">
+          Engage audiences on platforms, build communities, and amplify brand voice through organic & paid content.
+        </div>
+        <div class="card-visual visual-social">
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-tiktok"></i>
+        </div>
+        <span class="badge">2.3x engagement · 1.2B daily users</span>
+      </div>
+
+      <!-- 3. AFFILIATE MARKETING card -->
+      <div class="info-card">
+        <div class="card-header">
+          <i class="fas fa-handshake"></i>
+          <h3>Affiliate Marketing</h3>
+        </div>
+        <div class="card-desc">
+          Partner with creators and publishers to promote products — performance‑based, low risk, high reward.
+        </div>
+        <div class="card-visual visual-affiliate">
+          <i class="fas fa-link"></i>
+          <i class="fas fa-users"></i>
+          <i class="fas fa-dollar-sign"></i>
+        </div>
+        <span class="badge">15-30% avg. commission · 81% of brands use it</span>
+      </div>
+
+      <!-- 4. VIDEO MARKETING card -->
+      <div class="info-card">
+        <div class="card-header">
+          <i class="fas fa-video"></i>
+          <h3>Video Marketing</h3>
+        </div>
+        <div class="card-desc">
+          Capture attention with short‑form, explainers, and live streams — boosts retention and conversions.
+        </div>
+        <div class="card-visual visual-video">
+          <i class="fab fa-youtube"></i>
+          <i class="fab fa-tiktok"></i>
+          <i class="fas fa-clapperboard"></i>
+        </div>
+        <span class="badge">2.3x higher retention · 84% consumers convinced</span>
+      </div>
+
+      <!-- 5. LOCATION-BASED MARKETING card (geo-targeting) -->
+      <div class="info-card">
+        <div class="card-header">
+          <i class="fas fa-location-dot"></i>
+          <h3>Location‑Based Marketing</h3>
+        </div>
+        <div class="card-desc">
+          Geo‑target users near properties or within specific cities for hyper‑local, high‑intent conversions.
+        </div>
+        <div class="card-visual visual-location">
+          <i class="fas fa-map-pin"></i>
+          <i class="fas fa-map-location-dot"></i>
+          <i class="fas fa-street-view"></i>
+        </div>
+        <span class="badge">geo‑fencing: +27% conv. · foot traffic +41%</span>
+      </div>
+
+      <!-- 6. MOBILE APP MARKETING card -->
+      <div class="info-card">
+        <div class="card-header">
+          <i class="fas fa-mobile-screen-button"></i>
+          <h3>Mobile App Marketing</h3>
+        </div>
+        <div class="card-desc">
+          Drive installs, re‑engage users with push, and optimize store presence for organic growth.
+        </div>
+        <div class="card-visual visual-app">
+          <i class="fab fa-google-play"></i>
+          <i class="fab fa-apple"></i>
+          <i class="fas fa-bell"></i>
+        </div>
+        <span class="badge">push notifications: +41% retention · ASO key</span>
+      </div>
+    </div>
+
+    <!-- optional additional note: each card has short info -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin: 1rem 0 3rem;">
+      <span style="background: #e9e5ff; padding: 0.4rem 1.2rem; border-radius: 60px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Email</span>
+      <span style="background: #e9e5ff; padding: 0.4rem 1.2rem; border-radius: 60px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Social</span>
+      <span style="background: #e9e5ff; padding: 0.4rem 1.2rem; border-radius: 60px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Affiliate</span>
+      <span style="background: #e9e5ff; padding: 0.4rem 1.2rem; border-radius: 60px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Video</span>
+      <span style="background: #e9e5ff; padding: 0.4rem 1.2rem; border-radius: 60px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Location</span>
+      <span style="background: #e9e5ff; padding: 0.4rem 1.2rem; border-radius: 60px;"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Mobile App</span>
+    </div>
+
+    <!-- micro case study note (inspired by the previous context) -->
+    <div style="background: #ffffff; border-radius: 28px; padding: 1.5rem 2rem; margin: 2rem 0; box-shadow: var(--card-shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+      <div>
+        <i class="fas fa-chart-simple" style="color: var(--accent); font-size: 2rem; margin-right: 1rem;"></i>
+        <span style="font-weight: 600;">Last 7 days (USD): median $1,000 &nbsp; max $5,000</span>
+      </div>
+      <span class="badge" style="background: var(--primary); color: white;">mobile + location top</span>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <hr>
+      <div class="copyright">
+        © 2025 Rise with me – six marketing strategy cards. All rights reserved.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

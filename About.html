@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rise with me · about us</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafd;
+      color: #1e2b37;
+      line-height: 1.5;
+    }
+
+    :root {
+      --primary: #5e4ae3;
+      --primary-light: #7c6bee;
+      --accent: #ff8a5c;
+      --light-bg: #f0f3f8;
+      --dark: #1e2b37;
+      --gray-text: #4a5a67;
+      --white: #ffffff;
+      --shadow: 0 20px 30px -10px rgba(0, 20, 40, 0.08), 0 8px 15px rgba(0,0,0,0.02);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header consistent with brand */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: linear-gradient(145deg, var(--primary) 10%, var(--accent) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 550;
+      color: var(--dark);
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    /* about hero */
+    .about-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+      margin: 2rem 0 4rem;
+    }
+
+    .about-hero-content {
+      flex: 1 1 300px;
+    }
+
+    .about-hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-hero-content .highlight {
+      color: var(--primary);
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .about-hero-content p {
+      font-size: 1.2rem;
+      color: var(--gray-text);
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--gray-text);
+      font-weight: 500;
+    }
+
+    .about-hero-image {
+      flex: 1 1 300px;
+      background: linear-gradient(145deg, #e0d9ff, #ffe2d6);
+      border-radius: 50% 50% 30% 70% / 40% 30% 70% 60%;
+      padding: 2.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 280px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-hero-image i {
+      font-size: 10rem;
+      color: var(--primary);
+      opacity: 0.9;
+    }
+
+    /* mission section */
+    .mission-section {
+      background: var(--white);
+      border-radius: 48px;
+      padding: 3.5rem;
+      margin: 3rem 0 4rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .mission-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .mission-section h2 i {
+      color: var(--accent);
+      margin-right: 12px;
+    }
+
+    .mission-section p {
+      font-size: 1.3rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      color: var(--gray-text);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .value-item {
+      background: var(--light-bg);
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+    }
+
+    .value-item i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .value-item h4 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .value-item p {
+      font-size: 1rem;
+      color: var(--gray-text);
+      margin: 0;
+    }
+
+    /* team section */
+    .team-section {
+      margin: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h3 {
+      font-size: 2.3rem;
+      font-weight: 700;
+    }
+
+    .section-title p {
+      color: var(--gray-text);
+      font-size: 1.2rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .team-avatar {
+      background: #eceaff;
+      width: 120px;
+      height: 120px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+
+    .team-avatar i {
+      font-size: 4rem;
+      color: var(--primary);
+    }
+
+    .team-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .team-card .role {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .team-card p {
+      color: var(--gray-text);
+      font-size: 0.95rem;
+    }
+
+    /* story / timeline */
+    .story-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: var(--light-bg);
+      border-radius: 48px;
+      padding: 3rem;
+      margin: 4rem 0;
+      align-items: center;
+    }
+
+    .story-text {
+      flex: 2 1 300px;
+    }
+
+    .story-text h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .story-text p {
+      color: var(--gray-text);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .story-highlight {
+      background: white;
+      border-radius: 60px;
+      padding: 0.8rem 1.8rem;
+      display: inline-block;
+      font-weight: 600;
+      box-shadow: 0 4px 12px #dbd3ff;
+    }
+
+    .story-visual {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+
+    .story-visual i {
+      font-size: 8rem;
+      color: var(--primary);
+      opacity: 0.7;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 5rem;
+      padding: 2rem 0 3rem;
+      border-top: 1px solid #dbe1e9;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col p {
+      color: var(--gray-text);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icons i {
+      font-size: 1.5rem;
+      color: #8f9eb0;
+      transition: 0.2s;
+    }
+
+    .social-icons i:hover {
+      color: var(--primary);
+    }
+
+    .footer-col h4 {
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      text-decoration: none;
+      color: var(--gray-text);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2.5rem;
+      color: #7a8b9b;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d0dbea, transparent);
+      margin: 2rem 0 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .about-hero-content h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Rise with me</span>
+      </div>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="#">Blog</a>
+		<a href="catalog.html">Catalog</a>
+        <a href="Marketing.html">Marketing</a>
+        <a href="About.html" class="active">About</a>
+        <a href="Contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <!-- about hero -->
+    <div class="about-hero">
+      <div class="about-hero-content">
+        <h1>We help brands <span class="highlight">rise</span> with authentic reach.</h1>
+        <p>Rise with me was born from a simple belief: marketing should connect, not interrupt. We partner with ambitious teams to build lasting relationships through every channel.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">300+</span>
+            <span class="stat-label">brands empowered</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">87%</span>
+            <span class="stat-label">avg. reach growth</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">12</span>
+            <span class="stat-label">countries</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-hero-image">
+        <i class="fas fa-handshake"></i>
+      </div>
+    </div>
+
+    <!-- mission & values -->
+    <div class="mission-section">
+      <h2><i class="fas fa-bullseye"></i> our mission</h2>
+      <p>To democratize intelligent brand marketing — giving growing companies the same strategic firepower as the big players, without the complexity.</p>
+      
+      <div class="values-grid">
+        <div class="value-item">
+          <i class="fas fa-heart"></i>
+          <h4>authenticity</h4>
+          <p>Real connections, not vanity metrics. We build trust first.</p>
+        </div>
+        <div class="value-item">
+          <i class="fas fa-chart-line"></i>
+          <h4>data‑smart</h4>
+          <p>Decisions guided by insights, not guesswork.</p>
+        </div>
+        <div class="value-item">
+          <i class="fas fa-people-group"></i>
+          <h4>partnership</h4>
+          <p>We rise together — your success is our success.</p>
+        </div>
+        <div class="value-item">
+          <i class="fas fa-lightbulb"></i>
+          <h4>curiosity</h4>
+          <p>Always testing, learning, and adapting to new platforms.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- our story / how we started -->
+    <div class="story-section">
+      <div class="story-text">
+        <h3>From a blog to a movement</h3>
+        <p>Founded in 2020, Rise with me started as a weekly newsletter about ethical brand growth. The response was overwhelming — marketers craved practical, no‑fluff advice. Today we're a team of 20+ strategists, creatives, and technologists spread across the globe, still guided by that original spark.</p>
+        <p>We've helped everyone from solo founders to established nonprofits multiply their reach while staying true to their voice.</p>
+        <span class="story-highlight"><i class="fas fa-quote-right" style="color: var(--accent);"></i> we don't just consult — we build alongside you</span>
+      </div>
+      <div class="story-visual">
+        <i class="fas fa-rocket"></i>
+      </div>
+    </div>
+
+    <!-- team section -->
+    <div class="team-section">
+      <div class="section-title">
+        <h3>people behind the rise</h3>
+        <p>strategists, creators, and marketing geeks</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h4>Maya Chen</h4>
+          <div class="role">co‑founder, strategy</div>
+          <p>Ex‑HubSpot, obsessed with email funnels and authentic brand voice.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-astronaut"></i>
+          </div>
+          <h4>Jordan Riley</h4>
+          <div class="role">co‑founder, creative</div>
+          <p>Former creative director. Turns complex ideas into scroll‑stopping content.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-nurse"></i>
+          </div>
+          <h4>Samir Gupta</h4>
+          <div class="role">head of growth</div>
+          <p>Data whisperer. Built growth loops for 7‑figure brands.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h4>Priya Kapoor</h4>
+          <div class="role">client partner</div>
+          <p>Ensures every client feels like our only client.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- call to action / connect -->
+    <div style="background: linear-gradient(145deg, var(--primary), #7866e8); border-radius: 48px; padding: 3.5rem; margin: 4rem 0; color: white; text-align: center;">
+      <h2 style="font-size: 2.5rem; margin-bottom: 1rem;"><i class="fas fa-envelope" style="color: var(--accent);"></i> ready to rise?</h2>
+      <p style="font-size: 1.3rem; max-width: 600px; margin: 0 auto 2rem;">Join the hundreds of brands that trust us to grow their reach — authentically.</p>
+      <a href="#" style="background: white; color: var(--primary); padding: 1rem 3rem; border-radius: 60px; font-weight: 700; text-decoration: none; display: inline-block; font-size: 1.2rem;">start a conversation</a>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 0.5rem;">
+            <i class="fas fa-chart-line"></i>
+            <span>Rise with me</span>
+          </div>
+          <p>Amplify. Connect. Rise. We help brands find their voice and extend their reach authentically.</p>
+          <div class="social-icons">
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-x-twitter"></i>
+            <i class="fab fa-tiktok"></i>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>platform</h4>
+          <a href="#">campaign manager</a>
+          <a href="#">audience explorer</a>
+          <a href="#">reach analytics</a>
+          <a href="#">creator marketplace</a>
+        </div>
+        <div class="footer-col">
+          <h4>insights</h4>
+          <a href="#">blog</a>
+          <a href="#">case studies</a>
+          <a href="#">trend reports</a>
+          <a href="#">webinars</a>
+        </div>
+        <div class="footer-col">
+          <h4>company</h4>
+          <a href="#">about us</a>
+          <a href="#">careers</a>
+          <a href="#">press</a>
+          <a href="#">contact</a>
+        </div>
+      </div>
+      <hr>
+      <div class="copyright">
+        © 2025 Rise with me – brand reach & marketing. All rights reserved.
+      </div>
+    </footer>
+  </div> <!-- container -->
+</body>
+</html>

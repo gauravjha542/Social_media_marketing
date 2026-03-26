@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rise with me · email marketing · 3 core types</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafd;
+      color: #1e2b37;
+      line-height: 1.5;
+    }
+
+    :root {
+      --primary: #5e4ae3;
+      --primary-light: #7c6bee;
+      --accent: #ff8a5c;
+      --light-bg: #f0f3f8;
+      --dark: #1e2b37;
+      --gray-text: #4a5a67;
+      --white: #ffffff;
+      --shadow: 0 20px 30px -10px rgba(0, 20, 40, 0.08), 0 8px 15px rgba(0,0,0,0.02);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header consistent with brand */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 2.2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: linear-gradient(145deg, var(--primary) 10%, var(--accent) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 550;
+      color: var(--dark);
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    /* page header */
+    .page-header {
+      text-align: center;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .page-header h1 i {
+      color: var(--primary);
+      margin-right: 12px;
+    }
+
+    .page-header p {
+      font-size: 1.3rem;
+      color: var(--gray-text);
+      max-width: 700px;
+      margin: 0.8rem auto 0;
+    }
+
+    .intro-badge {
+      display: inline-block;
+      background: #eceaff;
+      padding: 0.4rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    /* email type pills (visual filter) */
+    .type-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .pill {
+      background: white;
+      border-radius: 60px;
+      padding: 0.6rem 2rem;
+      font-weight: 600;
+      color: var(--gray-text);
+      box-shadow: 0 4px 12px #eef2f6;
+      border: 1px solid transparent;
+    }
+
+    .pill i {
+      margin-right: 8px;
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: white;
+    }
+    .pill.active i { color: white; }
+
+    /* 3-card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 4rem;
+    }
+
+    .email-card {
+      background: var(--white);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid rgba(94, 74, 227, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .email-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 40px -15px rgba(94,74,227,0.15);
+    }
+
+    .card-image {
+      background: linear-gradient(145deg, #e0d9ff, #ffe2d6);
+      padding: 2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-image i {
+      font-size: 3.2rem;
+      color: var(--primary);
+      filter: drop-shadow(0 6px 10px rgba(94,74,227,0.2));
+    }
+
+    .card-image .card-tag {
+      background: white;
+      border-radius: 60px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    .card-content {
+      padding: 1.8rem 1.8rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 1.2rem;
+      color: var(--gray-text);
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-meta span i {
+      margin-right: 5px;
+      color: var(--accent);
+    }
+
+    .card-content h3 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-content p {
+      color: var(--gray-text);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .example-badge {
+      background: #f0eefb;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      align-self: flex-start;
+    }
+
+    .read-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      width: fit-content;
+    }
+
+    .read-link i {
+      transition: 0.2s;
+    }
+
+    .read-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .read-link:hover i {
+      transform: translateX(6px);
+    }
+
+    /* stats / benchmarks row */
+    .stats-row {
+      background: white;
+      border-radius: 48px;
+      padding: 1.8rem 2.5rem;
+      margin: 2.5rem 0 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--gray-text);
+      font-weight: 500;
+    }
+
+    /* cta banner */
+    .newsletter-banner {
+      background: var(--dark);
+      color: white;
+      border-radius: 48px;
+      padding: 3rem 2.5rem;
+      margin: 3rem 0 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .newsletter-banner h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .newsletter-banner h2 i {
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .input-group input {
+      padding: 1rem 1.8rem;
+      border: none;
+      border-radius: 60px;
+      font-size: 1rem;
+      min-width: 260px;
+      outline: 2px solid transparent;
+    }
+
+    .input-group input:focus {
+      outline: 2px solid var(--accent);
+    }
+
+    .input-group button {
+      background: var(--accent);
+      border: none;
+      border-radius: 60px;
+      padding: 1rem 2.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dark);
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-group button:hover {
+      background: #ff9f75;
+      transform: scale(1.02);
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 4rem;
+      padding: 2rem 0 3rem;
+      border-top: 1px solid #dbe1e9;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col p {
+      color: var(--gray-text);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icons i {
+      font-size: 1.5rem;
+      color: #8f9eb0;
+      transition: 0.2s;
+    }
+
+    .social-icons i:hover {
+      color: var(--primary);
+    }
+
+    .footer-col h4 {
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      text-decoration: none;
+      color: var(--gray-text);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2.5rem;
+      color: #7a8b9b;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d0dbea, transparent);
+      margin: 2rem 0 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 1.2rem; }
+      .page-header h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Rise with me</span>
+      </div>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="Email Marketing.html" class="active">Email</a>
+		<a href="catalog.html">Catalog</a>        
+		<a href="Marketing.html">Marketing</a>
+		<a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <!-- page intro -->
+    <div class="page-header">
+      <span class="intro-badge"><i class="fas fa-envelope"></i> the three pillars of email marketing</span>
+      <h1><i class="fas fa-inbox"></i> transactional · newsletter · promotional</h1>
+      <p>Each serves a unique purpose. Master all three to build a complete email program that engages, nurtures, and converts.</p>
+    </div>
+
+    <!-- type pills (visual only) -->
+    <div class="type-pills">
+      <span class="pill active"><i class="fas fa-receipt"></i> transactional</span>
+      <span class="pill"><i class="fas fa-newspaper"></i> newsletter</span>
+      <span class="pill"><i class="fas fa-tags"></i> promotional</span>
+    </div>
+
+    <!-- 3 CARD GRID for each email type -->
+    <div class="card-grid">
+
+      <!-- 1. TRANSACTIONAL EMAIL card -->
+      <div class="email-card">
+        <div class="card-image">
+          <i class="fas fa-receipt"></i>
+          <span class="card-tag">triggered · 1:1</span>
+        </div>
+        <div class="card-content">
+          <div class="card-meta">
+            <span><i class="far fa-clock"></i> real-time</span>
+            <span><i class="fas fa-chart-line"></i> open rate 65%+</span>
+          </div>
+          <h3>Transactional Email</h3>
+          <div class="example-badge"><i class="fas fa-lightbulb"></i> order confirmations · password resets · shipping alerts</div>
+          <p>Automated, behavior‑driven messages that provide critical information. They boast the highest open rates because customers expect them. Perfect for cross‑selling and building trust after a key action.</p>
+          <a href="#" class="read-link">explore transactional <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- 2. NEWSLETTER email card -->
+      <div class="email-card">
+        <div class="card-image">
+          <i class="fas fa-newspaper"></i>
+          <span class="card-tag">regular · curated</span>
+        </div>
+        <div class="card-content">
+          <div class="card-meta">
+            <span><i class="far fa-calendar"></i> weekly / monthly</span>
+            <span><i class="fas fa-heart"></i> engagement driver</span>
+          </div>
+          <h3>Newsletter</h3>
+          <div class="example-badge"><i class="fas fa-lightbulb"></i> industry roundups · company updates · curated content</div>
+          <p>Builds ongoing relationship with subscribers. Delivers value through insights, stories, and resources. The foundation of brand affinity — keeps you top‑of‑mind without a hard sell.</p>
+          <a href="#" class="read-link">explore newsletter <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <!-- 3. PROMOTIONAL EMAIL card -->
+      <div class="email-card">
+        <div class="card-image">
+          <i class="fas fa-tags"></i>
+          <span class="card-tag">campaign · offers</span>
+        </div>
+        <div class="card-content">
+          <div class="card-meta">
+            <span><i class="far fa-clock"></i> timed campaigns</span>
+            <span><i class="fas fa-dollar-sign"></i> conversion focus</span>
+          </div>
+          <h3>Promotional Email</h3>
+          <div class="example-badge"><i class="fas fa-lightbulb"></i> sales · product launches · discount codes</div>
+          <p>Designed to drive immediate action. When combined with segmentation and personalization, promotional emails cut through the noise and deliver strong ROI. Best when balanced with value‑first content.</p>
+          <a href="#" class="read-link">explore promotional <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- benchmark stats for email marketing -->
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number">65%+</div>
+        <div class="stat-label">transactional open rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">25-40%</div>
+        <div class="stat-label">newsletter open rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">$42</div>
+        <div class="stat-label">ROI per $1 (promo)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3x</div>
+        <div class="stat-label">higher revenue with segmentation</div>
+      </div>
+    </div>
+
+    <!-- deep dive / why it matters -->
+    <div style="background: #f1eefd; border-radius: 40px; padding: 2.5rem; margin: 3rem 0;">
+      <h3 style="font-size: 2rem; margin-bottom: 1rem;"><i class="fas fa-puzzle-piece" style="color: var(--primary);"></i> why these three work together</h3>
+      <p style="font-size: 1.2rem; color: var(--dark); max-width: 900px;">A healthy email program uses <strong>transactional</strong> emails to build trust and open doors, <strong>newsletters</strong> to nurture and educate, and <strong>promotional</strong> emails to convert. Rise with me helps you balance the mix so you never spam — you serve.</p>
+    </div>
+
+    <!-- CTA newsletter banner (ironically promoting email insights) -->
+    <div class="newsletter-banner">
+      <h2><i class="fas fa-bell"></i> get weekly email strategy deep dives</h2>
+      <div class="input-group">
+        <input type="email" placeholder="your.email@domain.com">
+        <button><i class="fas fa-paper-plane"></i> subscribe</button>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 0.5rem;">
+            <i class="fas fa-chart-line"></i>
+            <span>Rise with me</span>
+          </div>
+          <p>Amplify. Connect. Rise. We help brands find their voice and extend their reach authentically.</p>
+          <div class="social-icons">
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-x-twitter"></i>
+            <i class="fab fa-tiktok"></i>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>platform</h4>
+          <a href="#">campaign manager</a>
+          <a href="#">audience explorer</a>
+          <a href="#">reach analytics</a>
+          <a href="#">creator marketplace</a>
+        </div>
+        <div class="footer-col">
+          <h4>insights</h4>
+          <a href="#">blog</a>
+          <a href="#">case studies</a>
+          <a href="#">trend reports</a>
+          <a href="#">webinars</a>
+        </div>
+        <div class="footer-col">
+          <h4>company</h4>
+          <a href="#">about us</a>
+          <a href="#">careers</a>
+          <a href="#">press</a>
+          <a href="#">contact</a>
+        </div>
+      </div>
+      <hr>
+      <div class="copyright">
+        © 2025 Rise with me – email marketing essentials. All rights reserved.
+      </div>
+    </footer>
+  </div> <!-- container -->
+</body>
+</html>

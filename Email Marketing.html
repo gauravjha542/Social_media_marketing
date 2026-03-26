@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rise with me · Email marketing blog</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8fafd;
+      color: #1e2b37;
+      line-height: 1.6;
+    }
+
+    :root {
+      --primary: #5e4ae3;       /* consistent with Rise with me brand */
+      --primary-light: #7c6bee;
+      --accent: #ff8a5c;
+      --light-bg: #f0f3f8;
+      --dark: #1e2b37;
+      --gray-text: #4a5a67;
+      --white: #ffffff;
+      --soft-card: #ffffff;
+      --shadow: 0 20px 30px -10px rgba(0, 20, 40, 0.08), 0 8px 15px rgba(0,0,0,0.02);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* consistent header with main site */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: linear-gradient(145deg, var(--primary) 10%, var(--accent) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 550;
+      color: var(--dark);
+      transition: 0.2s ease;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .blog-tag {
+      background: #eceaff;
+      color: var(--primary);
+      border-radius: 40px;
+      padding: 0.3rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* blog article card */
+    .blog-article {
+      background: var(--white);
+      border-radius: 40px;
+      box-shadow: var(--shadow);
+      padding: 2.8rem 3rem;
+      margin: 2rem 0 3.5rem;
+      border: 1px solid rgba(94, 74, 227, 0.08);
+    }
+
+    .article-header {
+      margin-bottom: 2.2rem;
+    }
+
+    .article-header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .article-header h1 i {
+      color: var(--accent);
+      font-size: 2.5rem;
+      margin-right: 10px;
+    }
+
+    .meta {
+      display: flex;
+      gap: 2rem;
+      color: var(--gray-text);
+      font-size: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .meta-item i {
+      color: var(--primary);
+    }
+
+    .featured-image {
+      background: linear-gradient(135deg, #e0d9ff, #ffe6db);
+      border-radius: 32px;
+      padding: 2.2rem 2rem;
+      margin: 2rem 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .featured-image .image-text {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .featured-image i {
+      font-size: 3.8rem;
+      color: var(--primary);
+      background: white;
+      border-radius: 60%;
+      padding: 1rem;
+      box-shadow: 0 10px 20px rgba(94,74,227,0.2);
+    }
+
+    .featured-image p {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--dark);
+      max-width: 400px;
+    }
+
+    .featured-image .stat-badge {
+      background: white;
+      border-radius: 60px;
+      padding: 0.6rem 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: 0 4px 12px #dbd3ff;
+    }
+
+    /* typography for article */
+    .article-body {
+      font-size: 1.15rem;
+      color: #2c3e4f;
+    }
+
+    .article-body h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem;
+      color: var(--dark);
+    }
+
+    .article-body h2 i {
+      color: var(--primary);
+      margin-right: 10px;
+    }
+
+    .article-body p {
+      margin-bottom: 1.6rem;
+    }
+
+    .article-body strong {
+      color: var(--primary);
+    }
+
+    .highlight-box {
+      background: #f1eefd;
+      border-left: 6px solid var(--accent);
+      padding: 1.8rem 2.2rem;
+      border-radius: 24px;
+      margin: 2.2rem 0;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .highlight-box i {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-right: 1rem;
+    }
+
+    .tip-list {
+      list-style: none;
+      margin: 2rem 0;
+    }
+
+    .tip-list li {
+      margin-bottom: 1.2rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .tip-list li i {
+      color: var(--accent);
+      font-size: 1.6rem;
+      min-width: 2rem;
+    }
+
+    .tip-list li span {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(to right, transparent, #d3dcec, transparent);
+      margin: 2.5rem 0;
+    }
+
+    .cta-mini {
+      background: var(--dark);
+      color: white;
+      border-radius: 32px;
+      padding: 2rem 2.5rem;
+      margin: 3rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .cta-mini h4 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .cta-mini h4 i {
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    .btn-email {
+      background: var(--accent);
+      color: var(--dark);
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: 0.2s;
+      text-decoration: none;
+      box-shadow: 0 6px 18px #ff8a5c80;
+    }
+
+    .btn-email:hover {
+      background: #ff9f75;
+      transform: scale(1.02);
+    }
+
+    /* author & share */
+    .author-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: var(--light-bg);
+      border-radius: 40px;
+      padding: 1.8rem 2.2rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-icon {
+      background: var(--primary);
+      width: 56px;
+      height: 56px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+    }
+
+    .author-detail h5 {
+      font-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .author-detail p {
+      color: var(--gray-text);
+    }
+
+    .share i {
+      font-size: 1.5rem;
+      margin-left: 1rem;
+      color: #8f9eb0;
+      transition: 0.2s;
+    }
+
+    .share i:hover {
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* comments / engagement */
+    .comments-section {
+      margin: 3rem 0;
+    }
+
+    .comment-card {
+      display: flex;
+      gap: 1.2rem;
+      margin: 2rem 0;
+      background: #fcfdff;
+      padding: 1.5rem;
+      border-radius: 24px;
+    }
+
+    .comment-card i {
+      font-size: 2rem;
+      color: var(--gray-text);
+    }
+
+    .comment-content h6 {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .comment-content p {
+      color: #4b5f6e;
+    }
+
+    .comment-input {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .comment-input input {
+      flex: 1 1 250px;
+      padding: 1rem 1.5rem;
+      border: 1px solid #dae1e9;
+      border-radius: 60px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .comment-input input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px #e3deff;
+    }
+
+    .comment-input button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* footer consistent with brand */
+    .footer {
+      margin-top: 4rem;
+      padding: 2rem 0 3rem;
+      border-top: 1px solid #dbe1e9;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col p {
+      color: var(--gray-text);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icons i {
+      font-size: 1.5rem;
+      color: #8f9eb0;
+      transition: 0.2s;
+    }
+
+    .social-icons i:hover {
+      color: var(--primary);
+    }
+
+    .footer-col h4 {
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      text-decoration: none;
+      color: var(--gray-text);
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2.5rem;
+      color: #7a8b9b;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d0dbea, transparent);
+      margin: 2rem 0 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 0 1.2rem; }
+      .blog-article { padding: 1.8rem; }
+      .article-header h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation (same as main site) -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Rise with me</span>
+      </div>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+		<a href="catalog.html">Catalog</a>
+        <a href="#">Blog</a>
+        <a href="#">Insights</a>
+		<a href="Marketing.html">Marketing</a>
+        <a href="Contact.html">Contact</a>
+        <span class="blog-tag"><i class="far fa-envelope"></i> E-mail Marketing</span>
+      </div>
+    </nav>
+
+    <!-- blog email article -->
+    <article class="blog-article">
+      <div class="article-header">
+        <div class="meta">
+          <span class="meta-item"><i class="far fa-calendar"></i> May 12, 2025</span>
+          <span class="meta-item"><i class="far fa-clock"></i> 6 min read</span>
+          <span class="meta-item"><i class="fas fa-tag"></i> email marketing · acquisition</span>
+        </div>
+        <h1>
+          <i class="fas fa-envelope-open-text"></i> 
+          Email marketing: the quiet powerhouse of brand reach
+        </h1>
+        <p style="font-size: 1.3rem; color: #4f6f8f; font-weight: 400;">It's not spam — it's the most direct line to people who actually want to hear from you.</p>
+      </div>
+
+      <!-- featured image area with subtle stats -->
+      <div class="featured-image">
+        <div class="image-text">
+          <i class="fas fa-bullhorn"></i>
+          <p>Still one of the highest converting channels</p>
+        </div>
+        <div class="stat-badge">
+          <i class="fas fa-chart-line"></i>  $42 ROI per $1 spent
+        </div>
+      </div>
+
+      <!-- article body with provided info and expansions -->
+      <div class="article-body">
+        <p><strong>Email marketing is still one of the most effective digital marketing channels.</strong> Many people confuse it with spam, but that’s not what email marketing is all about. This type of marketing allows companies to get in touch with potential customers and anyone interested in their brands. It's a permission-based space where the audience has already raised their hand.</p>
+
+        <p>Modern digital marketers use every channel — social media, content, SEO, events — to drive leads into an email list. Then, through thoughtful email sequences, they build <strong>customer acquisition funnels that turn cold leads into loyal customers.</strong> At Rise with me, we've seen email outperform flashier channels when it comes to long-term brand reach and retention.</p>
+
+        <div class="highlight-box">
+          <i class="fas fa-lightbulb"></i>
+          <p><strong>Why email wins for brand reach:</strong> You own the list. Algorithms change, but the inbox remains a personal space with open rates that often exceed 40% for engaged audiences. Combine that with automation, and you've got a 24/7 reach machine.</p>
+        </div>
+
+        <h2><i class="fas fa-funnel-dollar"></i>  From lead to customer: the email funnel</h2>
+        <p>Every digital marketing effort can feed your email list. A well‑crafted email funnel nurtures trust and delivers value until the subscriber is ready to buy. Here’s a simple but powerful structure that we teach our partners:</p>
+
+        <ul class="tip-list">
+          <li><i class="fas fa-1-circle"></i> <span>Welcome series:</span> Thank new subscribers, set expectations, and deliver a lead magnet (discount, ebook, checklist).</li>
+          <li><i class="fas fa-2-circle"></i> <span>Educational content:</span> Share blog posts, tips, and case studies that show your expertise.</li>
+          <li><i class="fas fa-3-circle"></i> <span>Soft pitch / story:</span> Introduce your product as a solution to a problem they care about.</li>
+          <li><i class="fas fa-4-circle"></i> <span>Offer & scarcity:</span> Limited-time discount or bonus to create action.</li>
+          <li><i class="fas fa-5-circle"></i> <span>Re‑engagement:</span> If they don’t buy, stay useful — or ask if they still want emails.</li>
+        </ul>
+
+        <p>Notice that only a fraction of the emails are “buy now”. The rest is about building a relationship — that’s the real brand reach.</p>
+
+        <div class="divider"></div>
+
+        <h2><i class="fas fa-database"></i>  Acquisition meets retention</h2>
+        <p>Digital marketers often pour budget into social ads and SEO. Those channels bring in the traffic, but email is where you <strong>deepen the connection.</strong> A person who follows you on Instagram might forget you in a minute; someone who gets your newsletter in their inbox is inviting you into a regular slot of attention.</p>
+
+        <p>According to recent benchmarks, email marketing drives an average ROI of $42 for every $1 spent. That’s higher than most social or search ads. But the real magic happens when you combine email with your other channels — for example, retargeting website visitors with a newsletter sign‑up, or using email to drive traffic to your latest viral LinkedIn post.</p>
+
+        <!-- mini cta inside article -->
+        <div class="cta-mini">
+          <h4><i class="fas fa-paper-plane"></i> Build your list the right way</h4>
+          <a href="#" class="btn-email"><i class="fas fa-envelope"></i> Get our email toolkit</a>
+        </div>
+
+        <h2><i class="fas fa-sparkles"></i>  Not spam: relevance is key</h2>
+        <p>The “spam” misconception comes from lazy, untargeted blasts. Legitimate email marketing relies on <strong>segmentation and personalization.</strong> You wouldn't send the same message to a new lead and a ten‑year customer. Modern tools let you tailor content based on behaviour, interests, and where they are in the funnel.</p>
+
+        <p>At Rise with me, we encourage brands to think of email as a conversation. Ask subscribers what they like, let them choose email frequency, and always provide an easy way to opt out. That’s how you build a healthy, engaged list that actually boosts your brand reach.</p>
+
+        <!-- quick stats box -->
+        <div style="background: #ffffff; border-radius: 28px; padding: 1.8rem; border: 1px solid #eceaff; margin: 2.5rem 0;">
+          <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: space-around; text-align: center;">
+            <div><span style="font-size: 2.3rem; font-weight: 800; color: var(--primary);">37%</span><br>average email open rate (B2B)</div>
+            <div><span style="font-size: 2.3rem; font-weight: 800; color: var(--primary);">$42</span><br>ROI per $1 spent</div>
+            <div><span style="font-size: 2.3rem; font-weight: 800; color: var(--primary);">81%</span><br>of brands use email as primary acquisition</div>
+          </div>
+        </div>
+
+        <p><strong>Key takeaway:</strong> When you align email with your overall brand reach strategy, it stops being a “broadcast” and becomes a relationship channel. Use it to tell stories, share user-generated content, and give your subscribers early access or insider info. They’ll feel valued — and they’ll become your biggest advocates.</p>
+      </div>
+
+      <!-- author & social share -->
+      <div class="author-section">
+        <div class="author">
+          <div class="author-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="author-detail">
+            <h5>Maya Chen</h5>
+            <p>Head of brand strategy, Rise with me · ex‑HubSpot</p>
+          </div>
+        </div>
+        <div class="share">
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-x-twitter"></i>
+          <i class="far fa-envelope"></i>
+        </div>
+      </div>
+
+      <!-- comments / engagement simulation -->
+      <div class="comments-section">
+        <h3 style="margin-bottom: 1rem;"><i class="far fa-comment-dots" style="color: var(--primary);"></i> Discussion (2)</h3>
+        <div class="comment-card">
+          <i class="fas fa-user-circle"></i>
+          <div class="comment-content">
+            <h6>Alex Rivera <span style="font-size: 0.8rem; color: gray;">· CMO at Sprout</span></h6>
+            <p>We shifted more budget to email last year and our customer LTV increased 30%. Great breakdown — especially the part about welcome series.</p>
+          </div>
+        </div>
+        <div class="comment-card">
+          <i class="fas fa-user-circle"></i>
+          <div class="comment-content">
+            <h6>Jasmine K. <span style="font-size: 0.8rem; color: gray;">· email marketer</span></h6>
+            <p>People forget that email is the only channel you truly own. Great article, Maya.</p>
+          </div>
+        </div>
+        <div class="comment-input">
+          <input type="text" placeholder="Add a comment...">
+          <button>Post</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- footer consistent with brand -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 0.5rem;">
+            <i class="fas fa-chart-line"></i>
+            <span>Rise with me</span>
+          </div>
+          <p>Amplify. Connect. Rise. We help brands find their voice and extend their reach authentically.</p>
+          <div class="social-icons">
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-x-twitter"></i>
+            <i class="fab fa-tiktok"></i>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>platform</h4>
+          <a href="#">campaign manager</a>
+          <a href="#">audience explorer</a>
+          <a href="#">reach analytics</a>
+          <a href="#">creator marketplace</a>
+        </div>
+        <div class="footer-col">
+          <h4>insights</h4>
+          <a href="#">blog</a>
+          <a href="#">case studies</a>
+          <a href="#">trend reports</a>
+          <a href="#">webinars</a>
+        </div>
+        <div class="footer-col">
+          <h4>company</h4>
+          <a href="#">about us</a>
+          <a href="#">careers</a>
+          <a href="#">press</a>
+          <a href="#">contact</a>
+        </div>
+      </div>
+      <hr>
+      <div class="copyright">
+        © 2025 Rise with me – brand reach & marketing. All rights reserved.
+      </div>
+    </footer>
+  </div> <!-- container -->
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rise with me · SMS marketing blog</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === professional reset & typography === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #1a1f2b;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === brand colors === */
+    :root {
+      --primary: #5e4ae3;
+      --primary-dark: #4a38c7;
+      --primary-light: #f0edfe;
+      --accent: #ff8a5c;
+      --accent-light: #fff0e8;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f4f9;
+      --gray-200: #e2e8f0;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 6px -2px rgba(0,0,0,0.05), 0 10px 15px -5px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 25px -8px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --shadow-lg: 0 30px 35px -12px rgba(94,74,227,0.12);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* === header === */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--gray-200);
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+    }
+
+    .logo span {
+      background: linear-gradient(145deg, var(--primary) 0%, var(--accent) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 550;
+      color: var(--gray-700);
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a.active {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* === page header === */
+    .page-header {
+      text-align: center;
+      margin: 2rem 0 3rem;
+    }
+
+    .page-header .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.4rem 1.5rem;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(94,74,227,0.15);
+    }
+
+    .page-header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+      color: var(--gray-900);
+    }
+
+    .page-header h1 span {
+      color: var(--primary);
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .page-header p {
+      font-size: 1.3rem;
+      color: var(--gray-500);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* === blog content grid === */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      margin: 3rem 0 5rem;
+    }
+
+    /* main article */
+    .main-article {
+      background: var(--white);
+      border-radius: 32px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    .article-meta {
+      display: flex;
+      gap: 2rem;
+      color: var(--gray-500);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .article-meta i {
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .main-article h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--gray-900);
+    }
+
+    .main-article h2 i {
+      color: var(--primary);
+      margin-right: 12px;
+    }
+
+    .main-article h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin: 2rem 0 1rem;
+      color: var(--gray-900);
+    }
+
+    .main-article p {
+      font-size: 1.1rem;
+      color: var(--gray-700);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .main-article ul {
+      margin: 1.5rem 0;
+      padding-left: 2rem;
+    }
+
+    .main-article li {
+      font-size: 1.1rem;
+      color: var(--gray-700);
+      margin-bottom: 0.8rem;
+    }
+
+    .main-article li i {
+      color: var(--accent);
+      margin-right: 10px;
+    }
+
+    .highlight-box {
+      background: var(--primary-light);
+      border-radius: 24px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border-left: 6px solid var(--primary);
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      font-size: 1.1rem;
+    }
+
+    .highlight-box i {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-right: 10px;
+    }
+
+    /* stats card */
+    .stats-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #7b69e6 100%);
+      color: white;
+      border-radius: 24px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+
+    .stats-card .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .stats-card .stat-label {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    /* sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+    }
+
+    .sidebar-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--gray-900);
+    }
+
+    .sidebar-card h3 i {
+      color: var(--primary);
+      margin-right: 8px;
+    }
+
+    .benefit-list {
+      list-style: none;
+    }
+
+    .benefit-list li {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .benefit-list li i {
+      color: var(--accent);
+      font-size: 1.2rem;
+      min-width: 1.5rem;
+    }
+
+    .benefit-list li span {
+      color: var(--gray-700);
+    }
+
+    .tip-item {
+      background: var(--gray-50);
+      border-radius: 16px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .tip-item .tip-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .tip-item p {
+      color: var(--gray-500);
+      font-size: 0.95rem;
+    }
+
+    /* cta banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #7b69e6 100%);
+      color: white;
+      border-radius: 48px;
+      padding: 3.5rem 3rem;
+      text-align: center;
+      margin: 4rem 0;
+    }
+
+    .cta-banner h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .cta-banner p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      opacity: 0.9;
+    }
+
+    .cta-banner .btn-white {
+      background: white;
+      color: var(--primary);
+      padding: 1rem 3rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-banner .btn-white:hover {
+      transform: translateY(-3px);
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 5rem;
+      padding: 2.5rem 0 3rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col p {
+      color: var(--gray-500);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icons i {
+      font-size: 1.5rem;
+      color: var(--gray-500);
+      transition: color 0.2s;
+    }
+
+    .social-icons i:hover {
+      color: var(--primary);
+    }
+
+    .footer-col h4 {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      color: var(--gray-900);
+    }
+
+    .footer-col a {
+      display: block;
+      text-decoration: none;
+      color: var(--gray-500);
+      margin-bottom: 0.7rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 3rem;
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gray-200), transparent);
+      margin: 2rem 0 1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- navigation -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Rise with me</span>
+      </div>
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="Marketing.html">Marketing</a>
+		<a href="catalog.html">Catalog</a>		
+        <a href="Social Media Marketing.html" class="active">Social Media Marketing</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+      </div>
+    </nav>
+
+    <!-- page header -->
+    <div class="page-header">
+      <div class="badge">
+        <i class="fas fa-message" style="margin-right: 6px;"></i> SMS marketing deep dive
+      </div>
+      <h1>Text messages that <span>convert</span></h1>
+      <p>SMS isn't just for friends — it's the highest-ROI channel for reaching customers instantly. 98% open rates, 90% read within 3 minutes.</p>
+    </div>
+
+    <!-- blog content grid -->
+    <div class="blog-grid">
+      <!-- main article -->
+      <div class="main-article">
+        <div class="article-meta">
+          <span><i class="far fa-calendar"></i> March 15, 2025</span>
+          <span><i class="far fa-clock"></i> 8 min read</span>
+          <span><i class="fas fa-user"></i> by Maya Chen</span>
+        </div>
+
+        <h2><i class="fas fa-message"></i> Why SMS marketing is the secret weapon</h2>
+        <p>Email gets all the attention, but SMS marketing quietly delivers the highest engagement rates of any channel. With 98% open rates and 90% of texts read within 3 minutes, it's the fastest way to reach your audience.</p>
+
+        <div class="stats-card">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">SMS open rate</span>
+          <span class="stat-number">90%</span>
+          <span class="stat-label">read within 3 minutes</span>
+          <span class="stat-number">45x</span>
+          <span class="stat-label">higher response than email</span>
+        </div>
+
+        <h3>1. Instant, personal, and permission-based</h3>
+        <p>SMS feels personal — it's the same inbox people use for friends and family. When you send a text, you're entering a private space. That's why permission is critical. SMS marketing works because subscribers actively opt in, making them your most engaged audience.</p>
+
+        <h3>2. Types of SMS campaigns that work</h3>
+        <ul>
+          <li><i class="fas fa-tag"></i> <strong>Promotional:</strong> Flash sales, discounts, limited-time offers</li>
+          <li><i class="fas fa-bell"></i> <strong>Transactional:</strong> Order confirmations, shipping updates, appointment reminders</li>
+          <li><i class="fas fa-star"></i> <strong>Loyalty:</strong> VIP early access, birthday rewards, exclusive content</li>
+          <li><i class="fas fa-poll"></i> <strong>Feedback:</strong> Post-purchase surveys, review requests</li>
+        </ul>
+
+        <div class="highlight-box">
+          <i class="fas fa-lightbulb"></i>
+          <p><strong>Pro tip:</strong> The best SMS campaigns combine speed with value. Keep messages under 160 characters, include a clear CTA, and always make it easy to opt out.</p>
+        </div>
+
+        <h3>3. Building your SMS list the right way</h3>
+        <p>Unlike email, you can't buy SMS lists — and you shouldn't. Build your list organically:</p>
+        <ul>
+          <li><i class="fas fa-check"></i> Website pop-ups with clear value (e.g., "Text JOIN for 10% off")</li>
+          <li><i class="fas fa-check"></i> Point-of-sale opt-ins at checkout</li>
+          <li><i class="fas fa-check"></i> Social media promotions with SMS keywords</li>
+          <li><i class="fas fa-check"></i> In-app permission requests</li>
+        </ul>
+
+        <h3>4. Timing and frequency matter</h3>
+        <p>Because SMS is so immediate, timing is everything. Avoid late nights or early mornings. 10am-12pm and 4pm-6pm tend to perform best. And don't over-message — 2-4 times per month is the sweet spot for most brands.</p>
+
+        <h3>5. Measuring SMS success</h3>
+        <p>Key metrics to track:</p>
+        <ul>
+          <li><i class="fas fa-chart-line"></i> <strong>Delivery rate:</strong> % of messages successfully delivered</li>
+          <li><i class="fas fa-chart-line"></i> <strong>Click-through rate:</strong> % who click your link</li>
+          <li><i class="fas fa-chart-line"></i> <strong>Conversion rate:</strong> % who complete desired action</li>
+          <li><i class="fas fa-chart-line"></i> <strong>Opt-out rate:</strong> keep this below 1-2%</li>
+        </ul>
+
+        <p>At Rise with me, we've seen SMS drive 5-10x higher engagement than email for time-sensitive campaigns. When combined with email and push, it creates a powerful multi-channel experience.</p>
+      </div>
+
+      <!-- sidebar -->
+      <div class="sidebar">
+        <!-- key benefits card -->
+        <div class="sidebar-card">
+          <h3><i class="fas fa-bolt"></i> why SMS wins</h3>
+          <ul class="benefit-list">
+            <li>
+              <i class="fas fa-rocket"></i>
+              <span><strong>98% open rate</strong> — vs. 20% for email</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span><strong>90% read in 3 min</strong> — instant attention</span>
+            </li>
+            <li>
+              <i class="fas fa-chart-line"></i>
+              <span><strong>45x higher response</strong> than email</span>
+            </li>
+            <li>
+              <i class="fas fa-heart"></i>
+              <span><strong>Opt-in only</strong> — warmest audience</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- best practices card -->
+        <div class="sidebar-card">
+          <h3><i class="fas fa-check-circle"></i> best practices</h3>
+          <div class="tip-item">
+            <div class="tip-title"><i class="fas fa-pencil"></i> keep it short</div>
+            <p>160 characters max — get to the point fast.</p>
+          </div>
+          <div class="tip-item">
+            <div class="tip-title"><i class="fas fa-link"></i> one CTA per text</div>
+            <p>Don't confuse subscribers. One link, one action.</p>
+          </div>
+          <div class="tip-item">
+            <div class="tip-title"><i class="fas fa-clock"></i> timing matters</div>
+            <p>Send between 10am-6pm, avoid weekends.</p>
+          </div>
+          <div class="tip-item">
+            <div class="tip-title"><i class="fas fa-ban"></i> respect opt-outs</div>
+            <p>Always include "STOP to unsubscribe".</p>
+          </div>
+        </div>
+
+        <!-- industry benchmarks card -->
+        <div class="sidebar-card">
+          <h3><i class="fas fa-chart-pie"></i> benchmarks 2025</h3>
+          <ul class="benefit-list">
+            <li>
+              <i class="fas fa-chart-line"></i>
+              <span><strong>CTR average:</strong> 8-12%</span>
+            </li>
+            <li>
+              <i class="fas fa-chart-line"></i>
+              <span><strong>Conversion rate:</strong> 3-5%</span>
+            </li>
+            <li>
+              <i class="fas fa-chart-line"></i>
+              <span><strong>Opt-out rate:</strong> 0.5-1.5%</span>
+            </li>
+            <li>
+              <i class="fas fa-chart-line"></i>
+              <span><strong>ROI:</strong> $40-70 per $1 spent</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- quick tips card -->
+        <div class="sidebar-card">
+          <h3><i class="fas fa-lightbulb"></i> quick wins</h3>
+          <ul class="benefit-list">
+            <li>
+              <i class="fas fa-gift"></i>
+              <span>Offer an immediate incentive to opt-in</span>
+            </li>
+            <li>
+              <i class="fas fa-user"></i>
+              <span>Personalize with first name</span>
+            </li>
+            <li>
+              <i class="fas fa-clock"></i>
+              <span>Use countdown timers for urgency</span>
+            </li>
+            <li>
+              <i class="fas fa-mobile"></i>
+              <span>Test on multiple devices</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA banner -->
+    <div class="cta-banner">
+      <h2><i class="fas fa-bolt" style="color: var(--accent);"></i> ready to launch SMS?</h2>
+      <p>Join 200+ brands using text to drive instant engagement.</p>
+      <a href="#" class="btn-white"><i class="fas fa-calendar-check"></i> get SMS strategy guide</a>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 0.5rem;">
+            <i class="fas fa-chart-line"></i>
+            <span>Rise with me</span>
+          </div>
+          <p>We help brands rise through every channel — including SMS.</p>
+          <div class="social-icons">
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-x-twitter"></i>
+            <i class="fab fa-tiktok"></i>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>solutions</h4>
+          <a href="#">SMS campaigns</a>
+          <a href="#">email marketing</a>
+          <a href="#">video ads</a>
+          <a href="#">social media</a>
+        </div>
+        <div class="footer-col">
+          <h4>company</h4>
+          <a href="#">about us</a>
+          <a href="#">work</a>
+          <a href="#">insights</a>
+          <a href="#">contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>connect</h4>
+          <a href="#">hello@risewithme.com</a>
+          <a href="#">+1 (800) 555-1234</a>
+          <a href="#">@risewithme</a>
+        </div>
+      </div>
+      <hr>
+      <div class="copyright">
+        © 2025 Rise with me. SMS marketing experts.
+      </div>
+    </footer>
+  </div> <!-- container -->
+</body>
+</html>
